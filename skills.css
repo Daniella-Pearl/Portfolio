@@ -2,7 +2,7 @@
 :root {
   --bg-color: #f7f7f7;
   --card-bg: #ffffff;
-  --text-main: #111111;
+  --text-main: #121212;
   --text-muted: #555555;
   --accent-dark: #0f1419;
   --border-color: rgba(0, 0, 0, 0.1);
@@ -284,7 +284,7 @@ nav a.active::after {
 /* 7. Tools Grid */
 .tools-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
   gap: 1rem;
 }
 
@@ -359,7 +359,7 @@ nav a.active::after {
   color: var(--text-muted);
 }
 
-/* 11. Step-by-step Workflow */
+/* 12. Step-by-step Workflow */
 .workflow-steps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
