@@ -213,5 +213,44 @@
 
   </div>
 
+  <script>
+  const form = document.getElementById('contact-form');
+  const result = document.getElementById('form-result');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(form);
+    const object = Object.fromEntries(formData);
+    const json = JSON.stringify(object);
+    
+    result.style.color = "var(--text-main, #333)";
+    result.innerHTML = "Sending message...";
+
+    fetch('https://api.web3Forms.com/submit', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        },
+        body: json
+    })
+    .then(async (response) => {
+        let jsonResponse = await response.json();
+        if (response.status == 200) {
+            result.style.color = "#10b981"; // Success green
+            result.innerHTML = "Message sent successfully! I'll get back to you soon.";
+            form.reset();
+        } else {
+            result.style.color = "#ef4444"; // Error red
+            result.innerHTML = jsonResponse.message || "Something went wrong. Please try again.";
+        }
+    })
+    .catch(error => {
+        console.error(error);
+        result.style.color = "#ef4444";
+        result.innerHTML = "Network error. Please check your connection and try again.";
+    });
+  });
+</script>
 </body>
 </html>
